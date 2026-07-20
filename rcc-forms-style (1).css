@@ -1,0 +1,725 @@
+/* ================================================================
+   RCC DYNAMIC FORMS — MASTER STYLESHEET
+   Roxbury Community College
+   Version 1.0  |  July 2026
+
+   BRAND COLORS (verified from official RCC logo):
+     Primary Blue  : #005C97  rgb(0, 92, 151)
+     Accent Orange : #F08921  rgb(240, 137, 33)
+     Dark Gray     : #333333  (body text)
+     Mid Gray      : #666666  (secondary text, back buttons)
+     Light Gray    : #CCCCCC  (input borders)
+     Page BG       : #F4F6F8  (off-white page background)
+     Form Surface  : #FFFFFF  (white form card)
+
+   PLATFORM OVERRIDES:
+     This stylesheet overrides the NGWeb DynamicForms default
+     formstyle.css, which sets everything to 12px Arial with
+     no padding, no color, and plain gray browser-default buttons.
+
+   HOW TO USE:
+     1. IT hosts this file at a public HTTPS URL, e.g.:
+        https://www.rcc.mass.edu/forms/rcc-forms-style.css
+     2. In the Form Designer, click the "Styles" tab.
+     3. Paste the URL into the "Stylesheet URL" field.
+     4. Set "Background-Color" to: #F4F6F8
+     5. Repeat on EVERY PAGE of multi-page forms.
+================================================================ */
+
+
+/* ----------------------------------------------------------------
+   1. PAGE & BODY
+   Sets the overall page background and base font for the entire
+   form submission page.
+---------------------------------------------------------------- */
+html, body {
+    background-color: #F4F6F8 !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 14px !important;
+    color: #333333 !important;
+    line-height: 1.6 !important;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ----------------------------------------------------------------
+   2. FORM CONTAINER
+   The outer wrapper that holds the entire form. Appears as a
+   clean white card centered on the page with a blue top accent.
+---------------------------------------------------------------- */
+#FormPage,
+table#FormPage,
+.FormStyle {
+    background-color: #FFFFFF !important;
+    max-width: 960px !important;
+    margin: 20px auto !important;
+    border-top: 6px solid #005C97 !important;
+    border-left: 1px solid #DEE2E6 !important;
+    border-right: 1px solid #DEE2E6 !important;
+    border-bottom: 1px solid #DEE2E6 !important;
+    border-radius: 0 0 4px 4px !important;
+    box-shadow: 0 2px 12px rgba(0, 92, 151, 0.10) !important;
+    padding: 0 !important;
+}
+
+/* All cells inside the main form table */
+#FormPage td,
+table#FormPage td {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 14px !important;
+    color: #333333 !important;
+    vertical-align: top !important;
+    padding: 6px 10px !important;
+}
+
+
+/* ----------------------------------------------------------------
+   3. SESSION TIMER BAR
+   The "Time remaining" bar at the very top of the form.
+---------------------------------------------------------------- */
+.timer-form-container,
+.timer-form-container * {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 13px !important;
+    color: #555555 !important;
+    background-color: #EAF3FB !important;
+    border-bottom: 1px solid #BDD7EE !important;
+    padding: 6px 12px !important;
+}
+
+
+/* ----------------------------------------------------------------
+   4. HEADINGS
+   H1 = form title (one per page)
+   H2 = section headings
+   H3 = sub-section headings
+---------------------------------------------------------------- */
+h1 {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 24px !important;
+    font-weight: bold !important;
+    color: #005C97 !important;
+    border-bottom: 3px solid #F08921 !important;
+    padding: 16px 10px 12px 10px !important;
+    margin: 0 0 16px 0 !important;
+    line-height: 1.3 !important;
+}
+
+h2 {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 17px !important;
+    font-weight: bold !important;
+    color: #005C97 !important;
+    border-bottom: 1px solid #DEE2E6 !important;
+    padding: 12px 10px 6px 10px !important;
+    margin: 20px 0 10px 0 !important;
+}
+
+h3 {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 15px !important;
+    font-weight: bold !important;
+    color: #333333 !important;
+    padding: 8px 10px 4px 10px !important;
+    margin: 14px 0 6px 0 !important;
+}
+
+/* Required field notice "* = required field" */
+h1 + p,
+.required-notice {
+    font-size: 13px !important;
+    color: #555555 !important;
+    padding: 0 10px 10px 10px !important;
+    margin: 0 !important;
+}
+
+
+/* ----------------------------------------------------------------
+   5. PLATFORM BUILT-IN TEXT CLASSES
+   These are the classes defined in formstyle.css that form
+   builders use in Text & HTML items. We upgrade them from
+   12px to 14px and apply RCC colors.
+---------------------------------------------------------------- */
+
+/* Form/page name displayed at the top */
+.UName {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 20px !important;
+    font-weight: bold !important;
+    color: #005C97 !important;
+    display: block !important;
+    padding: 10px !important;
+}
+
+/* Form name (smaller variant) */
+.FormName {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 15px !important;
+    font-weight: bold !important;
+    color: #005C97 !important;
+}
+
+/* Section heading class (alternative to H2) */
+.SectionHead {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 15px !important;
+    font-weight: bold !important;
+    color: #005C97 !important;
+    border-bottom: 1px solid #DEE2E6 !important;
+    padding-bottom: 4px !important;
+    margin-bottom: 8px !important;
+    display: block !important;
+}
+
+/* Standard paragraph / instruction text */
+.PlainText {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 14px !important;
+    color: #333333 !important;
+    line-height: 1.6 !important;
+}
+
+/* Italic helper / instruction text */
+.IText {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 13px !important;
+    font-style: italic !important;
+    color: #555555 !important;
+    line-height: 1.5 !important;
+}
+
+/* Bold gray literal text */
+.BoldGrayLiteral {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+    color: #666666 !important;
+}
+
+/* Confirmation text (green variant — kept for backward compat) */
+.ConfirmationTextGreen {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+    color: #1A7A3C !important;
+}
+
+/* Green form name variant */
+.FormNameGreen {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 15px !important;
+    font-weight: bold !important;
+    color: #1A7A3C !important;
+}
+
+
+/* ----------------------------------------------------------------
+   6. FIELD LABELS
+   The text label shown above or beside each input field.
+---------------------------------------------------------------- */
+label,
+.FieldLabel {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+    color: #333333 !important;
+    display: block !important;
+    margin-bottom: 4px !important;
+    line-height: 1.4 !important;
+}
+
+/* Required asterisk */
+label .mandatory,
+.mandatory,
+span.fcRed,
+abbr[title="required"] {
+    color: #C0392B !important;
+    font-weight: bold !important;
+    margin-left: 2px !important;
+}
+
+
+/* ----------------------------------------------------------------
+   7. INPUT FIELDS
+   Text boxes, email fields, phone fields, and text areas.
+   Upgraded from the browser default 12px/no-padding style.
+---------------------------------------------------------------- */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="password"],
+textarea {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 14px !important;
+    color: #333333 !important;
+    background-color: #FAFAFA !important;
+    border: 1px solid #CCCCCC !important;
+    border-radius: 3px !important;
+    padding: 7px 10px !important;
+    margin-top: 3px !important;
+    margin-bottom: 10px !important;
+    box-sizing: border-box !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+    width: auto !important;
+}
+
+/* Focus state — RCC Blue ring */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="number"]:focus,
+textarea:focus {
+    border-color: #005C97 !important;
+    background-color: #FFFFFF !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(0, 92, 151, 0.18) !important;
+}
+
+/* Textarea specific */
+textarea {
+    min-height: 90px !important;
+    resize: vertical !important;
+    line-height: 1.5 !important;
+}
+
+
+/* ----------------------------------------------------------------
+   8. DROPDOWN (SELECT) FIELDS
+---------------------------------------------------------------- */
+select {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 14px !important;
+    color: #333333 !important;
+    background-color: #FAFAFA !important;
+    border: 1px solid #CCCCCC !important;
+    border-radius: 3px !important;
+    padding: 7px 10px !important;
+    margin-top: 3px !important;
+    margin-bottom: 10px !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+}
+
+select:focus {
+    border-color: #005C97 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(0, 92, 151, 0.18) !important;
+}
+
+
+/* ----------------------------------------------------------------
+   9. RADIO BUTTONS & CHECKBOXES
+---------------------------------------------------------------- */
+input[type="radio"],
+input[type="checkbox"] {
+    width: 16px !important;
+    height: 16px !important;
+    margin-right: 6px !important;
+    vertical-align: middle !important;
+    cursor: pointer !important;
+    accent-color: #005C97 !important;
+}
+
+/* Label text next to radio/checkbox */
+input[type="radio"] + label,
+input[type="checkbox"] + label,
+input[type="radio"] + span,
+input[type="checkbox"] + span {
+    font-size: 14px !important;
+    font-weight: normal !important;
+    color: #333333 !important;
+    vertical-align: middle !important;
+    cursor: pointer !important;
+}
+
+
+/* ----------------------------------------------------------------
+   10. BUTTONS
+   Submit/Next = RCC Orange (primary action)
+   Previous/Back = RCC Gray (secondary action)
+---------------------------------------------------------------- */
+
+/* Primary: Submit / Next / Save */
+input[type="submit"],
+input#NextButton,
+input[id*="NextButton"],
+input[id*="SubmitButton"],
+button[type="submit"],
+.btn-primary {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 15px !important;
+    font-weight: bold !important;
+    color: #FFFFFF !important;
+    background-color: #F08921 !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 11px 28px !important;
+    cursor: pointer !important;
+    margin-top: 12px !important;
+    margin-bottom: 8px !important;
+    letter-spacing: 0.3px !important;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease !important;
+    box-shadow: 0 2px 4px rgba(240, 137, 33, 0.30) !important;
+}
+
+input[type="submit"]:hover,
+input#NextButton:hover,
+input[id*="NextButton"]:hover,
+button[type="submit"]:hover {
+    background-color: #D97A1C !important;
+    box-shadow: 0 3px 8px rgba(240, 137, 33, 0.40) !important;
+}
+
+input[type="submit"]:active,
+input#NextButton:active {
+    background-color: #C06A10 !important;
+    box-shadow: none !important;
+}
+
+/* Secondary: Previous / Back */
+input#PreviousButton,
+input[id*="PreviousButton"],
+input[id*="BackButton"],
+.btn-secondary {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+    color: #FFFFFF !important;
+    background-color: #666666 !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 10px 22px !important;
+    cursor: pointer !important;
+    margin-top: 12px !important;
+    margin-right: 10px !important;
+    transition: background-color 0.15s ease !important;
+}
+
+input#PreviousButton:hover,
+input[id*="PreviousButton"]:hover {
+    background-color: #555555 !important;
+}
+
+
+/* ----------------------------------------------------------------
+   11. VALIDATION STATES
+   Green left border = valid required field
+   Red left border = invalid / missing required field
+   (These classes are applied by the platform's Angular validation)
+---------------------------------------------------------------- */
+.ng-valid[required],
+.ng-valid.required {
+    border-left: 4px solid #27AE60 !important;
+}
+
+.ng-invalid:not(form) {
+    border-left: 4px solid #C0392B !important;
+}
+
+.field-validation-error,
+.validation-message {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 13px !important;
+    color: #C0392B !important;
+    display: block !important;
+    margin-top: 2px !important;
+    margin-bottom: 6px !important;
+}
+
+
+/* ----------------------------------------------------------------
+   12. TABLE LAYOUT CELLS
+   Tables are the primary layout tool in DynamicForms.
+   This ensures consistent cell padding and alignment.
+---------------------------------------------------------------- */
+table.borderSpacingNone,
+table.borderSpacingNone td,
+table.borderSpacingNone th {
+    padding: 6px 10px !important;
+    vertical-align: top !important;
+    border-collapse: collapse !important;
+}
+
+/* Horizontal rule / divider between sections */
+hr {
+    border: none !important;
+    border-top: 1px solid #DEE2E6 !important;
+    margin: 18px 0 !important;
+}
+
+
+/* ----------------------------------------------------------------
+   13. LINKS
+---------------------------------------------------------------- */
+a {
+    color: #005C97 !important;
+    text-decoration: underline !important;
+}
+
+a:hover {
+    color: #003F6B !important;
+    text-decoration: underline !important;
+}
+
+a:focus {
+    outline: 2px solid #F08921 !important;
+    outline-offset: 2px !important;
+}
+
+
+/* ----------------------------------------------------------------
+   14. HEADER TABLE STYLES
+   Used in the platform's built-in header row styles.
+   Overridden to use RCC Blue instead of Silver/Gray/Black.
+---------------------------------------------------------------- */
+.HeaderSilverBackBlackText,
+.HeaderGrayBackBlackText {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+    color: #FFFFFF !important;
+    background-color: #005C97 !important;
+    padding: 8px 12px !important;
+}
+
+.HeaderBlackBackWhiteText {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+    color: #FFFFFF !important;
+    background-color: #333333 !important;
+    padding: 8px 12px !important;
+}
+
+
+/* ----------------------------------------------------------------
+   15. SIGNATURE BLOCK
+   The platform's built-in signature widget classes.
+---------------------------------------------------------------- */
+.sigtable {
+    width: 785px !important;
+    border-top: 1px solid #DEE2E6 !important;
+    padding-top: 12px !important;
+    margin-top: 10px !important;
+}
+
+.siglabel {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+    color: #333333 !important;
+}
+
+.sigline {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 12px !important;
+    color: #666666 !important;
+    border-top: 1px solid #333333 !important;
+    margin-top: 40px !important;
+    padding-top: 4px !important;
+}
+
+.sigtextbox {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 13px !important;
+    width: 560px !important;
+    background-color: #FFFFFF !important;
+    color: #333333 !important;
+    border: 1px solid #CCCCCC !important;
+    border-radius: 3px !important;
+    padding: 6px 8px !important;
+}
+
+
+/* ----------------------------------------------------------------
+   16. FILE UPLOAD BUTTONS
+---------------------------------------------------------------- */
+.UploadFileButton,
+.DeleteFileButton {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 13px !important;
+    color: #FFFFFF !important;
+    background-color: #005C97 !important;
+    border: none !important;
+    border-radius: 3px !important;
+    padding: 6px 14px !important;
+    cursor: pointer !important;
+    margin: 4px !important;
+}
+
+.DeleteFileButton {
+    background-color: #C0392B !important;
+}
+
+.UploadFileButton:hover {
+    background-color: #004A7A !important;
+}
+
+.DeleteFileButton:hover {
+    background-color: #A93226 !important;
+}
+
+
+/* ----------------------------------------------------------------
+   17. PAYMENT FIELDS
+---------------------------------------------------------------- */
+.PaymentTotalLabel {
+    border: 2px groove #005C97 !important;
+    height: 22px !important;
+    width: 120px !important;
+    margin-top: 4px !important;
+    margin-left: 2px !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+    color: #005C97 !important;
+}
+
+.PaymentTotalButton {
+    width: 120px !important;
+    font-size: 13px !important;
+    background-color: #005C97 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 3px !important;
+    padding: 5px 10px !important;
+}
+
+
+/* ----------------------------------------------------------------
+   18. CONTACT INFO BLOCK
+   A helper class for the department contact info in the header.
+   Apply class="contactBlock" to the table cell containing it.
+---------------------------------------------------------------- */
+.contactBlock {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 12px !important;
+    color: #333333 !important;
+    line-height: 1.8 !important;
+    text-align: right !important;
+}
+
+.contactBlock a {
+    color: #005C97 !important;
+    text-decoration: underline !important;
+}
+
+
+/* ----------------------------------------------------------------
+   19. INFORMATION / CALLOUT BOX
+   Optional helper class for highlighted instruction blocks.
+   Usage in Text & HTML item: <div class="infoBox">...</div>
+---------------------------------------------------------------- */
+.infoBox {
+    background-color: #EAF3FB !important;
+    border-left: 4px solid #005C97 !important;
+    border-radius: 0 3px 3px 0 !important;
+    padding: 12px 16px !important;
+    margin: 12px 0 !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 14px !important;
+    color: #333333 !important;
+    line-height: 1.6 !important;
+}
+
+/* Warning box variant */
+.warningBox {
+    background-color: #FEF9E7 !important;
+    border-left: 4px solid #F08921 !important;
+    border-radius: 0 3px 3px 0 !important;
+    padding: 12px 16px !important;
+    margin: 12px 0 !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 14px !important;
+    color: #333333 !important;
+}
+
+
+/* ----------------------------------------------------------------
+   20. RESPONSIVE / MOBILE
+   Ensures the form is usable on phones and tablets.
+---------------------------------------------------------------- */
+@media screen and (max-width: 768px) {
+    #FormPage,
+    table#FormPage {
+        margin: 0 !important;
+        border-left: none !important;
+        border-right: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    #FormPage td,
+    table#FormPage td {
+        display: block !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 4px 8px !important;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+        width: 100% !important;
+    }
+
+    h1 {
+        font-size: 20px !important;
+    }
+
+    input[type="submit"],
+    input[id*="NextButton"],
+    input[id*="PreviousButton"] {
+        width: 100% !important;
+        margin-right: 0 !important;
+    }
+}
+
+
+/* ----------------------------------------------------------------
+   21. PRINT STYLES
+   Clean, ink-friendly output when the form is printed or
+   exported to PDF.
+---------------------------------------------------------------- */
+@media print {
+    body {
+        background-color: #FFFFFF !important;
+        font-size: 12pt !important;
+    }
+
+    #FormPage,
+    table#FormPage {
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .timer-form-container {
+        display: none !important;
+    }
+
+    input[type="submit"],
+    input[id*="NextButton"],
+    input[id*="PreviousButton"] {
+        display: none !important;
+    }
+
+    a {
+        text-decoration: none !important;
+        color: #000000 !important;
+    }
+
+    h1 {
+        font-size: 18pt !important;
+        border-bottom: 2pt solid #000000 !important;
+    }
+
+    h2 {
+        font-size: 14pt !important;
+    }
+}
